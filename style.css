@@ -1,51 +1,36 @@
 /* =========================================
-   自訂樣式表
-   說明：Bootstrap 已經處理好版面排版，
-   這個檔案只負責「微調顏色和小細節」。
-   每一段都用註解寫清楚在改什麼。
+   自訂樣式表（共 5 段，每段一句話講完）
+   配色：米色質感風
 ========================================= */
 
-/* 1. 網頁全域字體 */
+/* 1. 全域字體與背景：米色底、深咖啡文字 */
 body {
   font-family: "Microsoft JhengHei", "Noto Sans TC", Arial, sans-serif;
+  background-color: #F5F0E6;
+  color: #3A332A;
 }
 
-/* 2. 滑鼠移到導覽列連結時，文字變成黃色 */
+/* 2. 滑鼠移到導覽列文字會變成駝金色 */
 .navbar-nav .nav-link:hover {
-  color: #ffc107 !important;
+  color: #B08D57 !important;
 }
 
-/* 3. 首頁大頭照加上陰影，看起來比較立體 */
-header img {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* 4. 卡片滑鼠移上去時，會輕輕往上浮起來 */
+/* 3. 卡片滑鼠移上去會往上浮起來 */
 .card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: #FBF8F2;
+  border: 1px solid #DDD3C0;
+  transition: transform 0.2s ease;
 }
 .card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* 5. 技能條的數字文字加粗，比較好讀 */
-.progress-bar {
-  font-weight: bold;
-}
-
-/* 6. 活動照片滑鼠移上去時透明度變化 */
-img.img-fluid:hover {
-  opacity: 0.85;
-  cursor: pointer;
-}
-
-/* 7. 區塊標題下面加一條黃色短線，當作裝飾 */
+/* 4. 每個區塊標題下面加一條駝金色短線 */
 section h2 {
   position: relative;
   padding-bottom: 12px;
 }
-section h2::after {
+section h2::after { /* 在標題下面加一條短線 */
   content: "";
   position: absolute;
   bottom: 0;
@@ -53,10 +38,22 @@ section h2::after {
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background-color: #ffc107;
+  background-color: #B08D57;
 }
 
-/* 8. 回到頂部按鈕的陰影 */
-#backToTop {
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+/* =========================================
+   5. RWD 響應式設計 (手寫 @media query)
+   電腦版 vs 手機版，導覽列 logo 字大小不同
+========================================= */
+
+/* 電腦版（預設）：logo 字比較大 */
+.navbar-brand {
+  font-size: 1.4rem;
+}
+
+/* 手機版（螢幕寬度 ≤ 576px）：logo 字縮小 */
+@media (max-width: 576px) {
+  .navbar-brand {
+    font-size: 1rem;
+  }
 }
